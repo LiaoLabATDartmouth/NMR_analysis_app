@@ -1,0 +1,434 @@
+{
+  "schema_version": 1,
+  "nominal_frequency_mhz": 700.0,
+  "frequency_policy": "The nominal setup is 700 MHz. Hamiltonian-based DSS transitions are regenerated at each acquisition frequency. Non-deuterated TSP sidechain search regions retain reported centers but have no active fitted model because a verified complete coupling matrix is unavailable.",
+  "sources": {
+    "dss_gissmo": {
+      "url": "https://gissmo.bmrb.io/entry/bmse000795/simulation_1",
+      "bmrb_url": "https://bmrb.io/metabolomics/mol_summary/show_data.php?id=bmse000795",
+      "citation": "GISSMO/BMRB bmse000795, DSS, simulation_1.",
+      "published_frequency_mhz": 499.84,
+      "temperature_K": 298.0,
+      "pH": 7.4,
+      "solvent": "D2O",
+      "parameter_scope": "Six coupled DSS sidechain proton shifts and scalar couplings. Nine uncoupled reference protons at 0 ppm are represented separately by the shared singlet."
+    },
+    "ammonium_azagra_2022": {
+      "url": "https://doi.org/10.1002/nbm.4745",
+      "citation": "Azagra et al. NMR in Biomedicine 35 (2022), e4745. doi:10.1002/nbm.4745.",
+      "parameter_scope": "Equi-intense 14NH4+ proton triplet with J_NH = 52.4 Hz; aqueous center near 7.00 ppm. pH, exchange and water suppression affect its response."
+    },
+    "ethanol_gissmo": {
+      "url": "https://gissmo.bmrb.io/entry/bmse000297/simulation_1",
+      "bmrb_url": "https://bmrb.io/metabolomics/mol_summary/show_data.php?id=bmse000297",
+      "citation": "GISSMO/BMRB bmse000297, ethanol, simulation_1.",
+      "published_frequency_mhz": 400.13,
+      "temperature_K": 298.0,
+      "pH": 7.4,
+      "solvent": "D2O",
+      "parameter_scope": "Published CH3/CH2 shifts and 7.094 Hz intergroup scalar coupling. The application retains its existing first-order triplet/quartet approximation and fitted search settings."
+    },
+    "tsp_babij_2016": {
+      "url": "https://doi.org/10.1021/acs.oprd.5b00417",
+      "citation": "Babij et al. NMR Chemical Shifts of Trace Impurities: Industrially Preferred Solvents Used in Process and Green Chemistry. Organic Process Research & Development 20 (2016), 661-667. doi:10.1021/acs.oprd.5b00417.",
+      "published_frequency_mhz": 400.13,
+      "solvent": "D2O",
+      "parameter_scope": "The authors use the trimethylsilyl singlet of TSP-d4 as a 0 ppm chemical-shift reference. Nine protons follow from its Si(CH3)3 group; no field-specific nine-spin calculation is required for the main singlet."
+    },
+    "tsp_mit_aaxx": {
+      "url": "https://web.mit.edu/5.32/www/Appendix_1_Qual_Instrumentation_03.pdf",
+      "citation": "MIT 5.32 laboratory manual, Appendix 1: Instrumentation, p. 22 (AA′XX′ systems).",
+      "parameter_scope": "Primary teaching source identifies the non-deuterated trimethylsilylpropionate sidechain as an AA′XX′ system. It does not provide a complete numerical TSP coupling matrix."
+    },
+    "tsp_hosted_line_table": {
+      "url": "https://www.chemicalbook.com/SpectrumEN_37013-20-0_1HNMR.htm",
+      "citation": "Hosted experimental line table for sodium 3-(trimethylsilyl)propionate, CAS 37013-20-0.",
+      "source_type": "hosted experimental line table",
+      "published_frequency_mhz": 399.65,
+      "solvent": "D2O",
+      "sample_preparation": "0.038 g in 0.5 mL D2O",
+      "parameter_scope": "Reported resonance centers and peak frequencies. The original spectrum/database record has not been independently retrieved. Peak heights are not integrated line strengths. No complete coupling matrix is provided.",
+      "line_table": {
+        "ch2_si": {
+          "center_ppm": 0.77,
+          "frequencies_hz": [
+            316.28,
+            310.67,
+            307.62,
+            304.81,
+            299.07
+          ],
+          "relative_peak_heights": [
+            59,
+            36,
+            51,
+            35,
+            56
+          ]
+        },
+        "ch2_coo": {
+          "center_ppm": 2.154,
+          "frequencies_hz": [
+            869.38,
+            863.77,
+            860.96,
+            857.91,
+            852.29
+          ],
+          "relative_peak_heights": [
+            59,
+            38,
+            53,
+            37,
+            62
+          ]
+        }
+      }
+    },
+    "tsp_h_product": {
+      "url": "https://www.sigmaaldrich.com/US/en/product/aldrich/180335",
+      "citation": "Sigma-Aldrich 180335, sodium 3-(trimethylsilyl)propionate.",
+      "parameter_scope": "Non-deuterated product identity and formula C6H13NaO2Si; not a source of spectral coupling parameters."
+    },
+    "tsp_d4_product": {
+      "url": "https://www.sigmaaldrich.com/US/en/product/aldrich/269913",
+      "citation": "Sigma-Aldrich 269913, sodium 3-(trimethylsilyl)propionate-2,2,3,3-d4.",
+      "parameter_scope": "Deuteration of the four sidechain positions; formula C6H9D4NaO2Si; nine trimethylsilyl protons remain."
+    }
+  },
+  "signals": {
+    "ethanol_ch3": {
+      "analyte": "ethanol",
+      "label": "Ethanol · CH₃ triplet",
+      "region": [
+        1.04,
+        1.31
+      ],
+      "weights": [
+        1,
+        2,
+        1
+      ],
+      "j": 7.0,
+      "protons": 3,
+      "j_bounds": [
+        5.5,
+        8.5
+      ],
+      "transition_fit_supported": true,
+      "transition_fit_reason": "Configured triplet model; quantitative fit checks remain required.",
+      "transition_window": {
+        "center_ppm": 1.171,
+        "half_width_ppm": 0.05
+      },
+      "model_source": "https://gissmo.bmrb.io/entry/bmse000297/simulation_1",
+      "source_id": "ethanol_gissmo",
+      "published_parameters": {
+        "center_ppm": 1.17,
+        "intergroup_j_hz": 7.094,
+        "protons": 3
+      },
+      "model_parameter_scope": "first-order triplet; published values are provenance. transition_window centers, initial j=7.0 Hz, search regions and bounds remain application settings and are not asserted to be the exact published values."
+    },
+    "ethanol_ch2": {
+      "analyte": "ethanol",
+      "label": "Ethanol · CH₂ quartet",
+      "region": [
+        3.45,
+        3.85
+      ],
+      "weights": [
+        1,
+        3,
+        3,
+        1
+      ],
+      "j": 7.0,
+      "protons": 2,
+      "j_bounds": [
+        5.5,
+        8.5
+      ],
+      "transition_fit_supported": true,
+      "transition_fit_reason": "Configured quartet model; quantitative fit checks remain required.",
+      "transition_window": {
+        "center_ppm": 3.647,
+        "half_width_ppm": 0.06
+      },
+      "model_source": "https://gissmo.bmrb.io/entry/bmse000297/simulation_1",
+      "source_id": "ethanol_gissmo",
+      "published_parameters": {
+        "center_ppm": 3.641,
+        "intergroup_j_hz": 7.094,
+        "protons": 2
+      },
+      "model_parameter_scope": "first-order quartet; published values are provenance. transition_window centers, initial j=7.0 Hz, search regions and bounds remain application settings and are not asserted to be the exact published values."
+    },
+    "ammonium_triplet": {
+      "analyte": "ammonium",
+      "label": "Ammonium · NH₄⁺ triplet",
+      "region": [
+        6.65,
+        7.45
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "j": 52.4,
+      "protons": 4,
+      "j_bounds": [
+        43,
+        61
+      ],
+      "width_bounds_hz": [
+        0.25,
+        80.0
+      ],
+      "transition_fit_supported": true,
+      "transition_fit_reason": "Natural-abundance 14NH4+ equal-intensity triplet; fit checks and matched calibration are required.",
+      "model_source": "https://doi.org/10.1002/nbm.4745",
+      "source_id": "ammonium_azagra_2022"
+    },
+    "tsp": {
+      "analyte": "tsp",
+      "label": "TSP-d₄",
+      "region": [
+        -0.04,
+        0.04
+      ],
+      "weights": [
+        1
+      ],
+      "j": 0.0,
+      "protons": 9,
+      "j_bounds": [
+        0,
+        0
+      ],
+      "transition_fit_supported": true,
+      "transition_fit_reason": "Configured singlet reference model; quantitative fit checks remain required.",
+      "model_source": "https://doi.org/10.1021/acs.oprd.5b00417",
+      "source_id": "tsp_babij_2016",
+      "published_parameters": {
+        "reference_center_ppm": 0.0,
+        "pattern": "singlet",
+        "reference_protons": 9
+      },
+      "model_parameter_scope": "Main Si(CH3)3 singlet, referenced to 0 ppm by convention. Isotope satellites are not included in this one-line model. TSP-d4 (tsp), non-deuterated TSP (tsp_h0), and DSS (dss_0) labels share one observed nine-proton reference measurement; this cannot distinguish a mixture or confirm chemical identity. Distinct TSP formulations are recorded under reference_standards."
+    },
+    "dss_063": {
+      "analyte": "dss",
+      "label": "DSS · ~0.63 ppm",
+      "region": [
+        0.55,
+        0.71
+      ],
+      "model_kind": "spin_system_template",
+      "center_ppm": 0.626,
+      "protons": 2,
+      "transition_fit_supported": true,
+      "phase_spacing_hz": 8.55,
+      "transition_fit_reason": "Candidate DSS six-spin model; fit agreement does not confirm chemical identity.",
+      "model_source": "https://gissmo.bmrb.io/entry/bmse000795/simulation_1",
+      "source_id": "dss_gissmo",
+      "resolution_spacing_hz": 8.55
+    },
+    "dss_176": {
+      "analyte": "dss",
+      "label": "DSS · ~1.76 ppm",
+      "region": [
+        1.65,
+        1.86
+      ],
+      "model_kind": "spin_system_template",
+      "center_ppm": 1.757,
+      "protons": 2,
+      "transition_fit_supported": true,
+      "phase_spacing_hz": 8.25,
+      "transition_fit_reason": "Candidate DSS six-spin model; fit agreement does not confirm chemical identity.",
+      "model_source": "https://gissmo.bmrb.io/entry/bmse000795/simulation_1",
+      "source_id": "dss_gissmo",
+      "resolution_spacing_hz": 8.25
+    },
+    "dss_291": {
+      "analyte": "dss",
+      "label": "DSS · ~2.91 ppm",
+      "region": [
+        2.82,
+        3.0
+      ],
+      "model_kind": "spin_system_template",
+      "center_ppm": 2.907,
+      "protons": 2,
+      "transition_fit_supported": true,
+      "phase_spacing_hz": 7.9155,
+      "transition_fit_reason": "Candidate DSS six-spin model; fit agreement does not confirm chemical identity.",
+      "model_source": "https://gissmo.bmrb.io/entry/bmse000795/simulation_1",
+      "source_id": "dss_gissmo",
+      "resolution_spacing_hz": 7.9155
+    },
+    "tsp_ch2_si": {
+      "analyte": "tsp_h",
+      "label": "TSP · CH₂–Si · ~0.77 ppm",
+      "region": [
+        0.71,
+        0.84
+      ],
+      "center_ppm": 0.77,
+      "protons": 2,
+      "model_kind": "unconfigured",
+      "source_frequency_mhz": 399.65,
+      "transition_fit_supported": false,
+      "transition_fit_reason": "Model configuration unavailable: non-deuterated TSP has an AA′XX′ sidechain, but no verified complete coupling matrix was found. No peak shape is assumed; model-based fitting is unavailable.",
+      "model_validation_status": "unconfigured",
+      "source_id": "tsp_hosted_line_table",
+      "theory_source_id": "tsp_mit_aaxx",
+      "model_source": "https://www.chemicalbook.com/SpectrumEN_37013-20-0_1HNMR.htm",
+      "model_parameter_scope": "Reported center and 2H group size support a candidate search window only. The hosted 399.65 MHz line table lacks a complete verified spin coupling matrix; peak heights are not integrated strengths. No assumed five-line weights, guessed geminal couplings or transferred template is used. Independent baseline methods and direct numerical integration remain available without a peak model; no automatic method substitution occurs.",
+      "peak_fit_supported": false,
+      "peak_fit_reason": "Model configuration unavailable: non-deuterated TSP has an AA′XX′ sidechain, but no verified complete coupling matrix was found. No peak shape is assumed; model-based fitting is unavailable."
+    },
+    "tsp_ch2_coo": {
+      "analyte": "tsp_h",
+      "label": "TSP · CH₂–COO⁻ · ~2.15 ppm",
+      "region": [
+        2.08,
+        2.23
+      ],
+      "center_ppm": 2.154,
+      "protons": 2,
+      "model_kind": "unconfigured",
+      "source_frequency_mhz": 399.65,
+      "transition_fit_supported": false,
+      "transition_fit_reason": "Model configuration unavailable: non-deuterated TSP has an AA′XX′ sidechain, but no verified complete coupling matrix was found. No peak shape is assumed; model-based fitting is unavailable.",
+      "model_validation_status": "unconfigured",
+      "source_id": "tsp_hosted_line_table",
+      "theory_source_id": "tsp_mit_aaxx",
+      "model_source": "https://www.chemicalbook.com/SpectrumEN_37013-20-0_1HNMR.htm",
+      "model_parameter_scope": "Reported center and 2H group size support a candidate search window only. The hosted 399.65 MHz line table lacks a complete verified spin coupling matrix; peak heights are not integrated strengths. No assumed five-line weights, guessed geminal couplings or transferred template is used. Independent baseline methods and direct numerical integration remain available without a peak model; no automatic method substitution occurs.",
+      "peak_fit_supported": false,
+      "peak_fit_reason": "Model configuration unavailable: non-deuterated TSP has an AA′XX′ sidechain, but no verified complete coupling matrix was found. No peak shape is assumed; model-based fitting is unavailable."
+    }
+  },
+  "aliases": {
+    "tsp_h0": "tsp",
+    "dss_0": "tsp"
+  },
+  "dss_spin_system": {
+    "source": "dss_gissmo",
+    "spin_labels": [
+      26,
+      27,
+      22,
+      23,
+      24,
+      25
+    ],
+    "shifts_ppm": [
+      0.626,
+      0.626,
+      1.757,
+      1.757,
+      2.907,
+      2.907
+    ],
+    "couplings_hz": [
+      [
+        0.0,
+        -12.0,
+        11.794,
+        5.306,
+        0.0,
+        0.0
+      ],
+      [
+        -12.0,
+        0.0,
+        5.306,
+        11.794,
+        0.0,
+        0.0
+      ],
+      [
+        11.794,
+        5.306,
+        0.0,
+        -12.0,
+        5.277,
+        10.554
+      ],
+      [
+        5.306,
+        11.794,
+        -12.0,
+        0.0,
+        10.554,
+        5.277
+      ],
+      [
+        0.0,
+        0.0,
+        5.277,
+        10.554,
+        0.0,
+        -12.0
+      ],
+      [
+        0.0,
+        0.0,
+        10.554,
+        5.277,
+        -12.0,
+        0.0
+      ]
+    ],
+    "groups": {
+      "dss_063": 0.626,
+      "dss_176": 1.757,
+      "dss_291": 2.907
+    },
+    "protons_per_group": 2,
+    "hamiltonian": "H = sum(nu_i Iz_i) + sum(J_ij (Ix_i Ix_j + Iy_i Iy_j + Iz_i Iz_j)); nu_i = frequency_MHz * shift_ppm; H in Hz."
+  },
+  "fit_constraints": {
+    "default_width_bounds_hz": [
+      0.25,
+      20.0
+    ],
+    "template_scale_bounds": [
+      0.85,
+      1.15
+    ],
+    "phase_increment_bounds_deg": [
+      -90.0,
+      90.0
+    ],
+    "max_center_shift_ppm": 0.008,
+    "parameter_scope": "Software search limits, not published parameter uncertainty. Per-signal bounds override defaults. Existing ethanol centers and search windows are app settings; nominal first-order J is 7 Hz. DSS phase_spacing_hz only parameterizes phase slope and is not a replacement coupling constant. DSS transitions are calculated from the published spin parameters at the acquisition frequency. During fitting, all offsets from the group center may be dilated uniformly by 0.85-1.15 while relative intensities stay fixed. This is template adjustment, not physical J-matrix refitting or repeated Hamiltonian diagonalization. DSS resolution_spacing_hz is a separate approximate dominant-line spacing used for the linewidth check; changing phase units does not change that check."
+  },
+  "reference_standards": {
+    "tsp_d4": {
+      "label": "TSP-d₄",
+      "formula": "C6H9D4NaO2Si",
+      "reference_signal_id": "tsp",
+      "reference_protons": 9,
+      "diagnostic_signal_ids": [],
+      "identity_source_id": "tsp_d4_product",
+      "scope": "Four sidechain positions are deuterated; residual protonated isotopologues and isotope satellites are not modeled."
+    },
+    "tsp_h": {
+      "label": "TSP (non-deuterated)",
+      "formula": "C6H13NaO2Si",
+      "reference_signal_id": "tsp_h0",
+      "reference_protons": 9,
+      "diagnostic_signal_ids": [
+        "tsp_ch2_si",
+        "tsp_ch2_coo"
+      ],
+      "identity_source_id": "tsp_h_product",
+      "scope": "Two 2H sidechain regions distinguish this configuration from TSP-d4. The shared 0 ppm 9H signal supplies the quantitative reference."
+    }
+  }
+}

@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools==84.2.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "liao-nmr-analysis"
+version = "0.1.0"
+description = "Local targeted 1H NMR review and quantification for the Liao lab"
+readme = "README.md"
+requires-python = ">=3.12,<3.14"
+authors = [{name = "Liao Lab at Dartmouth"}]
+dependencies = [
+  "nmrglue==0.12",
+  "numpy==2.5.5",
+  "scipy==1.18.1",
+  "lmfit==1.3.4",
+  "dash==4.5.2",
+  "plotly==7.2.0",
+  "pybaselines==1.2.1",
+  "openpyxl==3.1.5",
+]
+
+[project.optional-dependencies]
+test = ["pytest==9.2.0"]
+
+[project.scripts]
+liao-nmr = "nmr_app.launcher:main"
+
+[project.urls]
+Repository = "https://github.com/LiaoLabATDartmouth/NMR_analysis_app"
+
+[tool.setuptools.packages.find]
+include = ["nmr_app*"]
+
+[tool.setuptools.package-data]
+nmr_app = ["assets/*.css", "models/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

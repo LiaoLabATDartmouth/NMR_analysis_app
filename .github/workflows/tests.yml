@@ -1,0 +1,54 @@
+name: Test macOS application
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, macos-15-intel]
+        python: ["3.12", "3.13"]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: |
+            pyproject.toml
+            requirements-lock.txt
+      - name: Install application and test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -c requirements-lock.txt ".[test]"
+          python -m pip check
+      - name: Run synthetic regression suite outside checkout
+        working-directory: ${{ runner.temp }}
+        run: python -m pytest "$GITHUB_WORKSPACE/tests" -q
+      - name: Build and install distributable wheel
+        run: |
+          python -m pip wheel . --no-deps --wheel-dir dist
+          python -m pip install --force-reinstall --no-deps dist/*.whl
+          python -m pip check
+      - name: Verify installed resources and empty-project startup
+        working-directory: ${{ runner.temp }}
+        run: |
+          python -I -c "import pathlib,tempfile,nmr_app; from nmr_app.model_config import load_model_config; from nmr_app.ui import create_app; assert 'site-packages' in str(pathlib.Path(nmr_app.__file__).resolve()); assert load_model_config(); root=tempfile.mkdtemp(prefix='nmr-smoke-'); app=create_app(pathlib.Path(root)); client=app.server.test_client(); assert all(client.get(route).status_code == 200 for route in ['/', '/_dash-layout', '/_dash-dependencies']); print('Installed wheel starts with packaged models and no study files.')"
+          python -I -m nmr_app --help
+          liao-nmr --help

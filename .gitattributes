@@ -1,0 +1,8 @@
+* text=auto
+*.command text eol=lf
+*.py text eol=lf
+*.json text eol=lf
+**/fid binary
+**/1r binary
+**/1i binary
+examples/ethanol/** -text
